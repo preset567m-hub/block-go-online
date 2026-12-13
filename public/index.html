@@ -724,7 +724,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <script src="/socket.io/socket.io.js" onerror="var s=document.createElement('script');s.src='https://cdn.socket.io/4.8.1/socket.io.min.js';document.head.appendChild(s);"></script>
+  <script src="https://block-go-online-production.up.railway.app/socket.io/socket.io.js" onerror="var s=document.createElement('script');s.src='https://cdn.socket.io/4.8.1/socket.io.min.js';document.head.appendChild(s);"></script>
 </head>
 <body>
   <canvas id="gameCanvas"></canvas>
@@ -1163,7 +1163,7 @@
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       }
-      const socket = (typeof io === "function") ? io(SERVER_URL, { transports: ["websocket", "polling"] }) : null;
+      let socket = null;
 
       function appendChatMessage(name, text) {
         const box = document.getElementById("chatMessages");
@@ -1267,7 +1267,13 @@
         };
       }
 
-      if (socket) {
+      function initMultiplayerSocket() {
+        if (socket) return;
+        if (typeof io !== "function") {
+          setTimeout(initMultiplayerSocket, 350);
+          return;
+        }
+        socket = io(SERVER_URL, { transports: ["websocket", "polling"], reconnection: true });
         socket.on("connect", () => {
           state.mpConnected = true;
           state.socketId = socket.id;
@@ -1393,6 +1399,7 @@
           }
         });
       }
+      initMultiplayerSocket();
 
 
       function createDefaultCustomization(gender = "male") {
