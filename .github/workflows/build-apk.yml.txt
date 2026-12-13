@@ -25,24 +25,36 @@ jobs:
 
       - name: Install Capacitor & Android platform
         run: |
-          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets
+          npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           npx cap add android
           sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
 
       - name: Apply App Icon
         run: |
-          mkdir -p assets
           SRC_ICON=""
           if [ -f "assets/logo.png" ]; then
             SRC_ICON="assets/logo.png"
           elif [ -f "assets/logo.jpg" ]; then
             SRC_ICON="assets/logo.jpg"
+          elif [ -f "assets/icon.png" ]; then
+            SRC_ICON="assets/icon.png"
           elif [ -f "public/icon-512.png" ]; then
             SRC_ICON="public/icon-512.png"
           fi
+          echo "Using icon: $SRC_ICON"
           if [ -n "$SRC_ICON" ]; then
-            convert "$SRC_ICON" -resize 1024x1024^ -gravity center -extent 1024x1024 assets/icon-only.png
-            npx @capacitor/assets generate --android --iconBackgroundColor '#0f172a'
+            rm -rf android/app/src/main/res/mipmap-anydpi-v26
+            convert "$SRC_ICON" -resize 48x48^ -gravity center -extent 48x48 android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            convert "$SRC_ICON" -resize 48x48^ -gravity center -extent 48x48 android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+            convert "$SRC_ICON" -resize 72x72^ -gravity center -extent 72x72 android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            convert "$SRC_ICON" -resize 72x72^ -gravity center -extent 72x72 android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+            convert "$SRC_ICON" -resize 96x96^ -gravity center -extent 96x96 android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            convert "$SRC_ICON" -resize 96x96^ -gravity center -extent 96x96 android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+            convert "$SRC_ICON" -resize 144x144^ -gravity center -extent 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            convert "$SRC_ICON" -resize 144x144^ -gravity center -extent 144x144 android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+            convert "$SRC_ICON" -resize 192x192^ -gravity center -extent 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            convert "$SRC_ICON" -resize 192x192^ -gravity center -extent 192x192 android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            rm -f android/app/src/main/res/mipmap-*/ic_launcher_foreground.png
           fi
           npx cap sync android
 
@@ -57,3 +69,4 @@ jobs:
         with:
           name: BlockGo-Multiplayer-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
