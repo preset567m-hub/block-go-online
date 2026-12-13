@@ -659,6 +659,445 @@
     .acc-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:10px;border:1.5px solid var(--border);background:#fff;color:#0f172a;font-weight:900;font-size:1rem;cursor:pointer;z-index:2}
     .acc-close:active{filter:brightness(.9)}
 
+  
+/* === UPDATE 27 CLEAN NAVY-BLUE UI === */
+#hudTop, #chatBox { display: none !important; }
+
+#uiTopBar {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 14px;
+}
+#uiTopBar.visible { display: flex; }
+
+#uiChatWrap {
+  pointer-events: auto;
+  width: min(430px, 60vw);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+#uiChatPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px 0 12px;
+  border-radius: 999px;
+  background: rgba(13, 33, 79, 0.82);
+  border: 2px solid rgba(191, 219, 254, 0.85);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.9), 0 4px 14px rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(6px);
+}
+#uiChatPill .chat-ico { font-size: 15px; opacity: 0.92; flex: none; }
+#chatInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  color: #f8fafc !important;
+  font: 600 13px "Segoe UI", system-ui, sans-serif;
+  padding: 0 !important;
+}
+#chatInput::placeholder { color: rgba(203, 213, 225, 0.78); font-style: italic; }
+#chatExpandBtn {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease;
+}
+#chatExpandBtn.open { transform: rotate(180deg); }
+
+#chatMessages {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 136px;
+  overflow-y: auto;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(13, 33, 79, 0.86);
+  border: 2px solid rgba(191, 219, 254, 0.82);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.85), 0 10px 24px rgba(2, 6, 23, 0.55);
+  color: #f8fafc;
+  font: 600 13px/1.35 "Segoe UI", system-ui, sans-serif;
+}
+#chatMessages.open { display: flex; }
+.mp-chat-msg { word-break: break-word; }
+
+#pauseBtn {
+  pointer-events: auto;
+  position: fixed;
+  top: 10px;
+  right: 14px;
+  z-index: 26;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(13, 33, 79, 0.85);
+  border: 2px solid rgba(191, 219, 254, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.9), 0 4px 12px rgba(2, 6, 23, 0.45);
+  color: #f8fafc;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+#pauseBtn.visible { display: flex; }
+#pauseBtn i {
+  display: block;
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: #f8fafc;
+}
+
+#zoomControls {
+  top: 58px !important;
+  right: 14px !important;
+  bottom: auto !important;
+  gap: 4px !important;
+  opacity: 0.72;
+}
+.zoom-btn {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: rgba(13, 33, 79, 0.8) !important;
+  border: 1.5px solid rgba(191, 219, 254, 0.75) !important;
+  color: #f8fafc !important;
+  font-size: 16px !important;
+}
+
+#touchControls {
+  bottom: 14px !important;
+  left: 14px !important;
+  right: 14px !important;
+  transition: bottom 0.18s ease;
+}
+body.inv-drawer-open #touchControls {
+  bottom: 186px !important;
+}
+.t-btn {
+  width: 54px !important;
+  height: 50px !important;
+  border-radius: 13px !important;
+  background: rgba(24, 42, 82, 0.86) !important;
+  border: 2px solid rgba(203, 213, 225, 0.85) !important;
+  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.85), 0 4px 12px rgba(2, 6, 23, 0.45) !important;
+  color: #f1f5f9 !important;
+  font-size: 22px !important;
+}
+.t-btn:active, .t-btn.active {
+  background: rgba(37, 99, 235, 0.88) !important;
+  border-color: #fde047 !important;
+}
+.t-btn .t-sub { display: none !important; }
+
+#hotbar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 10px !important;
+  width: auto !important;
+  z-index: 24;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+#hotbar.visible { display: flex; }
+body.inv-drawer-open #hotbar { display: none !important; }
+
+.ui27-chev-tab {
+  width: 48px;
+  height: 18px;
+  border-radius: 12px 12px 0 0;
+  background: rgba(15, 36, 84, 0.94);
+  border: 2px solid rgba(191, 219, 254, 0.88);
+  border-bottom: 0;
+  color: #f8fafc;
+  font: 900 12px/1 system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: -2px;
+  z-index: 2;
+}
+.ui27-hb-bar {
+  display: flex;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 13px;
+  background: rgba(15, 36, 84, 0.9);
+  border: 2px solid rgba(191, 219, 254, 0.88);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.85), 0 6px 18px rgba(2, 6, 23, 0.5);
+}
+.ui27-hb-bar .hb-slot {
+  position: relative !important;
+  left: auto !important; top: auto !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 9px !important;
+  background: rgba(12, 27, 64, 0.9) !important;
+  border: 2px solid rgba(148, 163, 184, 0.55) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  cursor: pointer;
+}
+.ui27-hb-bar .hb-slot.sel {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.55) !important;
+}
+.ui27-hb-bar .hb-slot canvas, .ui27-hb-bar .hb-slot img {
+  width: 28px; height: 28px; image-rendering: pixelated; object-fit: contain;
+}
+.ui27-hb-bar .hb-slot .ct {
+  position: absolute; right: 2px; bottom: 1px;
+  font: 800 10px/1 system-ui, sans-serif; color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+#invOverlay {
+  position: fixed !important;
+  inset: auto 0 0 0 !important;
+  z-index: 40 !important;
+  display: none !important;
+  justify-content: center !important;
+  align-items: flex-end !important;
+  background: transparent !important;
+  pointer-events: none;
+}
+#invOverlay.open { display: flex !important; }
+#invPanel {
+  pointer-events: auto;
+  position: relative !important;
+  width: min(760px, 98vw) !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  background: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.ui27-inv-box {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 112px 1fr 104px;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(13, 33, 79, 0.94);
+  border: 2px solid rgba(191, 219, 254, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.9), 0 -6px 26px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(8px);
+}
+.ui27-inv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ui27-cat-btn, .ui27-act-btn {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 10px;
+  background: rgba(23, 47, 102, 0.9);
+  border: 1.5px solid rgba(147, 197, 253, 0.5);
+  color: #e2e8f0;
+  font: 700 12px/1.1 "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+.ui27-cat-btn.active {
+  background: linear-gradient(180deg, #2563eb, #1d4ed8);
+  border-color: #93c5fd;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.55);
+}
+.ui27-act-btn.fav.active {
+  background: linear-gradient(180deg, #b45309, #92400e);
+  border-color: #fde047;
+  color: #fef08a;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.45);
+}
+.ui27-inv-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ui27-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  background: rgba(10, 24, 60, 0.92);
+  border: 1.5px solid rgba(147, 197, 253, 0.65);
+}
+.ui27-search-bar input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #f8fafc;
+  font: 600 12px "Segoe UI", system-ui, sans-serif;
+}
+.ui27-search-bar input::placeholder { color: rgba(203, 213, 225, 0.65); font-style: italic; }
+.ui27-search-bar button {
+  background: transparent;
+  border: 0;
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ui27-inv-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)) !important;
+  gap: 5px !important;
+  max-height: 112px;
+  overflow-y: auto;
+  padding-right: 4px;
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+}
+.ui27-inv-grid .inv-cell {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: rgba(15, 34, 78, 0.92) !important;
+  border: 1.5px solid rgba(147, 197, 253, 0.4) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  cursor: pointer;
+}
+.ui27-inv-grid .inv-cell.sel {
+  border-color: #facc15 !important;
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.55) !important;
+}
+.ui27-inv-grid .inv-cell canvas, .ui27-inv-grid .inv-cell img {
+  width: 28px; height: 28px; image-rendering: pixelated; object-fit: contain;
+}
+.ui27-inv-grid .inv-cell .ct {
+  position: absolute; right: 2px; bottom: 1px;
+  font: 800 10px/1 system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000;
+}
+.ui27-inv-grid .inv-cell .star { position: absolute; left: 2px; top: 1px; font-size: 9px; }
+.ui27-inv-grid .inv-cell .eq { position: absolute; right: 2px; top: 1px; font-size: 10px; color: #4ade80; font-weight: 900; }
+
+.ui27-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 8, 24, 0.58);
+  backdrop-filter: blur(4px);
+  padding: 12px;
+}
+.ui27-modal-bg.open { display: flex; }
+.ui27-modal-card {
+  width: min(320px, 90vw);
+  padding: 20px 18px;
+  border-radius: 16px;
+  background: rgba(13, 33, 79, 0.96);
+  border: 2px solid rgba(191, 219, 254, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 175, 0.9), 0 18px 40px rgba(0, 0, 0, 0.65);
+  color: #f8fafc;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ui27-pause-btn {
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2575d8, #1956a8);
+  border: 1.5px solid rgba(191, 219, 254, 0.85);
+  color: #fff;
+  font: 700 17px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.ui27-pause-btn:active { transform: scale(0.98); }
+.ui27-pause-btn.warn { background: linear-gradient(180deg, #d97706, #b45309); }
+
+.ui27-set-card {
+  width: min(460px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 14px 18px;
+  gap: 9px;
+}
+.ui27-set-title {
+  text-align: center;
+  font: 800 18px "Segoe UI", system-ui, sans-serif;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(147, 197, 253, 0.3);
+}
+.ui27-set-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 10px;
+  font: 600 13px "Segoe UI", system-ui, sans-serif;
+}
+.ui27-slider-wrap { display: flex; align-items: center; gap: 8px; }
+.ui27-slider-wrap input[type="range"] { flex: 1; accent-color: #3b82f6; cursor: pointer; }
+.ui27-pct {
+  min-width: 42px; text-align: center; padding: 3px 6px; border-radius: 6px;
+  background: rgba(10, 24, 60, 0.9); border: 1px solid rgba(147, 197, 253, 0.45);
+  font: 700 12px "Segoe UI", system-ui, sans-serif;
+}
+.ui27-cyc { display: flex; align-items: center; gap: 6px; }
+.ui27-cyc button {
+  width: 28px; height: 28px; border-radius: 6px; background: #2563eb;
+  border: 1px solid #93c5fd; color: #fff; font-weight: 900; cursor: pointer;
+}
+.ui27-cyc span {
+  flex: 1; text-align: center; padding: 5px 8px; border-radius: 6px;
+  background: rgba(10, 24, 60, 0.9); border: 1px solid rgba(147, 197, 253, 0.45);
+  font: 700 12px "Segoe UI", system-ui, sans-serif;
+}
+.ui27-bub-prev {
+  margin-top: 4px; padding: 4px 10px; border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5); color: #0f172a;
+  font: 600 11px "Segoe UI", system-ui, sans-serif; text-align: center;
+}
+
   </style>
 
   <style>
@@ -768,7 +1207,7 @@
   <section id="mainMenuScreen" class="screen-overlay stg" aria-label="Main Menu" style="--bgx:var(--bgm)">
     <div class="stage m">
       <button type="button" class="hs" id="goWorldBtn" aria-label="Go World" style="left:39.049%;top:47.344%;width:21.902%;height:14.844%"></button>
-      <button type="button" class="hs" id="openSettingBtn" aria-label="Setting" style="left:39.049%;top:64.844%;width:21.902%;height:12.969%"></button>
+      <button type="button" class="hs" id="openSettingBtn" aria-label="Setting" style="display:none"></button>
       <button type="button" class="abadge" id="switchAccountBtn" style="left:1.340%;top:87.500%;width:30.676%;height:9.375%"><i>?</i><span id="mainMenuAccountInfo">Akun aktif: -</span></button>
     </div>
   </section>
@@ -882,27 +1321,88 @@
     </div>
   </section>
 
-  <div id="hudTop">
-    <div class="hud-group">
-      <div class="hud-chip" id="hudWorldInfo">🌍 World: -</div>
-      <div class="hud-chip" id="hudTimeInfo">☀️ Siang</div>
-      <div class="hud-chip" id="hudHandInfo">✋ Tangan: Kosong</div>
-      <div class="hud-chip" id="hudLockStatus">🔓 Belum Terkunci</div>
-      <div class="hud-chip" id="hudOnlineInfo">👥 1 Online</div>
-    </div>
-    <div class="hud-group">
-      <button type="button" class="hud-btn" id="chatToggleBtn">💬 Chat</button>
-      <button type="button" class="hud-btn" id="reclaimLockBtn">🔓 Cabut Lock</button>
-      <button type="button" class="hud-btn" id="hudMainMenuBtn">Main Menu</button>
+  <div id="hudTop" style="display:none">
+    <span id="hudWorldInfo"></span><span id="hudTimeInfo"></span><span id="hudHandInfo"></span><span id="hudLockStatus"></span><span id="hudOnlineInfo"></span>
+    <button type="button" id="chatToggleBtn"></button><button type="button" id="reclaimLockBtn"></button><button type="button" id="hudMainMenuBtn"></button>
+  </div>
+
+  <div id="uiTopBar">
+    <div id="uiChatWrap">
+      <form id="chatForm" autocomplete="off">
+        <div id="uiChatPill">
+          <span class="chat-ico">💬</span>
+          <input id="chatInput" type="text" maxlength="120" placeholder="Tap to chat..." autocomplete="off" />
+          <button type="button" id="chatExpandBtn" aria-label="Toggle chat log">▲</button>
+        </div>
+      </form>
+      <div id="chatMessages" aria-label="Chat World"></div>
     </div>
   </div>
 
-  <div id="chatBox" class="mp-chat-box" aria-label="Chat World">
-    <div id="chatMessages" class="mp-chat-msgs"></div>
-    <form id="chatForm" class="mp-chat-form">
-      <input id="chatInput" type="text" maxlength="120" placeholder="Ketik pesan..." autocomplete="off" />
-      <button type="submit">Kirim</button>
-    </form>
+  <button type="button" id="pauseBtn" aria-label="Menu Pause"><i></i><i></i></button>
+
+  <div id="pauseModal" class="ui27-modal-bg" aria-label="Menu Pause">
+    <div class="ui27-modal-card">
+      <button type="button" class="ui27-pause-btn" id="pauseResumeBtn">Resume</button>
+      <button type="button" class="ui27-pause-btn" id="pauseSettingsBtn">Settings</button>
+      <button type="button" class="ui27-pause-btn warn" id="pauseReclaimBtn" style="display:none">Cabut Lock</button>
+      <button type="button" class="ui27-pause-btn" id="pauseLeaveBtn">Leave World</button>
+    </div>
+  </div>
+
+  <div id="inGameSettingsModal" class="ui27-modal-bg" aria-label="Settings">
+    <div class="ui27-modal-card ui27-set-card">
+      <div class="ui27-set-title">Settings</div>
+      <div class="ui27-set-row">
+        <span>Game Volume</span>
+        <div class="ui27-slider-wrap">
+          <input type="range" id="igSfxSlider" min="0" max="100" step="1" />
+          <span class="ui27-pct" id="igSfxPct">70%</span>
+        </div>
+      </div>
+      <div class="ui27-set-row">
+        <span>Music Volume</span>
+        <div class="ui27-slider-wrap">
+          <input type="range" id="igMusicSlider" min="0" max="100" step="1" />
+          <span class="ui27-pct" id="igMusicPct">70%</span>
+        </div>
+      </div>
+      <div class="ui27-set-row">
+        <span>Music</span>
+        <div class="ui27-cyc">
+          <button type="button" id="igTrackPrev">◀</button>
+          <span id="igTrackVal">♪ Track 1</span>
+          <button type="button" id="igTrackNext">▶</button>
+        </div>
+      </div>
+      <div class="ui27-set-row">
+        <span>Language</span>
+        <div class="ui27-cyc">
+          <button type="button" id="igLangPrev">◀</button>
+          <span id="igLangVal">Indonesia</span>
+          <button type="button" id="igLangNext">▶</button>
+        </div>
+      </div>
+      <div class="ui27-set-row">
+        <span>Graphics</span>
+        <div class="ui27-cyc">
+          <button type="button" id="igGfxPrev">◀</button>
+          <span id="igGfxVal">High</span>
+          <button type="button" id="igGfxNext">▶</button>
+        </div>
+      </div>
+      <div class="ui27-set-row">
+        <span>Chat Bubble Opacity</span>
+        <div>
+          <div class="ui27-slider-wrap">
+            <input type="range" id="igBubbleSlider" min="15" max="100" step="5" />
+            <span class="ui27-pct" id="igBubblePct">90%</span>
+          </div>
+          <div class="ui27-bub-prev" id="igBubblePreview">Chat bubble preview</div>
+        </div>
+      </div>
+      <button type="button" class="ui27-pause-btn" id="igSettingsBackBtn" style="height:38px;font-size:15px;margin-top:4px;">Back</button>
+    </div>
   </div>
 
   <div id="hotbar" aria-label="Hotbar"></div>
@@ -910,22 +1410,22 @@
   <div id="touchControls">
     <div class="touch-pad">
       <button type="button" class="t-btn" id="touchLeft" aria-label="Kiri">
-        <span>◀</span>
+        <span>⬅</span>
         <span class="t-sub">KIRI</span>
       </button>
       <button type="button" class="t-btn" id="touchRight" aria-label="Kanan">
-        <span>▶</span>
+        <span>➡</span>
         <span class="t-sub">KANAN</span>
       </button>
     </div>
     <div class="touch-actions">
+      <button type="button" class="t-btn punch-btn" id="touchPunch" aria-label="Tonjok">
+        <span>✊</span>
+        <span class="t-sub">TONJOK</span>
+      </button>
       <button type="button" class="t-btn jump-btn" id="touchJump" aria-label="Loncat">
         <span>▲</span>
         <span class="t-sub">LONCAT</span>
-      </button>
-      <button type="button" class="t-btn punch-btn" id="touchPunch" aria-label="Tonjok">
-        <span>👊</span>
-        <span class="t-sub">TONJOK</span>
       </button>
     </div>
   </div>
@@ -1175,13 +1675,11 @@
 
       function toggleChatBox(forceState) {
         state.chatOpen = typeof forceState === "boolean" ? forceState : !state.chatOpen;
-        const el = document.getElementById("chatBox");
-        if (el) el.classList.toggle("open", state.chatOpen && state.screen === "playing");
-        if (state.chatOpen && state.screen === "playing") {
-          setTimeout(() => { const inp = document.getElementById("chatInput"); if (inp) inp.focus(); }, 30);
-        }
+        const msgs = document.getElementById("chatMessages");
+        const exp = document.getElementById("chatExpandBtn");
+        if (msgs) msgs.classList.toggle("open", state.chatOpen);
+        if (exp) exp.classList.toggle("open", state.chatOpen);
       }
-
       function updateOnlineCountHud() {
         const el = document.getElementById("hudOnlineInfo");
         if (!el) return;
@@ -1674,6 +2172,15 @@
 
         const playing = nextScreen === "playing";
         document.getElementById("hudTop").classList.toggle("visible", playing);
+        document.getElementById("uiTopBar").classList.toggle("visible", playing);
+        document.getElementById("pauseBtn").classList.toggle("visible", playing);
+        if (!playing) {
+          document.getElementById("pauseModal").classList.remove("open");
+          document.getElementById("inGameSettingsModal").classList.remove("open");
+          document.getElementById("chatMessages").classList.remove("open");
+          document.getElementById("chatExpandBtn").classList.remove("open");
+          document.body.classList.remove("inv-drawer-open");
+        }
         document.getElementById("touchControls").classList.toggle("visible", playing && ("ontouchstart" in window || navigator.maxTouchPoints > 0 || window.innerWidth <= 920));
         document.getElementById("zoomControls").classList.toggle("visible", playing);
         layoutHotbar();
@@ -3086,13 +3593,13 @@
         state.storageOpen = true;
         state.keys = {};
         clearTouchInputs();
-        invOv.classList.add("open");
+        invOv.classList.add("open"); document.body.classList.add("inv-drawer-open");
         fitInventory();
         renderInv();
       }
       function closeInventory() {
         state.storageOpen = false;
-        if (invOv) invOv.classList.remove("open");
+        if (invOv) invOv.classList.remove("open"); document.body.classList.remove("inv-drawer-open");
       }
       function toggleInventory() { state.storageOpen ? closeInventory() : openInventory(); }
 
@@ -3221,65 +3728,123 @@
         const rect = (el, r) => { el.style.left = r[0] + "%"; el.style.top = r[1] + "%"; el.style.width = r[2] + "%"; el.style.height = r[3] + "%"; };
         const hb = document.getElementById("hotbar");
         hb.innerHTML = "";
+        const chevUp = document.createElement("button");
+        chevUp.type = "button";
+        chevUp.className = "ui27-chev-tab";
+        chevUp.textContent = "▲";
+        chevUp.setAttribute("aria-label", "Buka Inventory");
+        chevUp.addEventListener("click", toggleInventory);
+        hb.appendChild(chevUp);
+
         hbWrap = document.createElement("div");
         hbWrap.id = "hbWrap";
-        hbWrap.style.aspectRatio = String(HB_AR);
-        hbWrap.style.backgroundImage = `url("${UI_IMG.hotbar}")`;
+        hbWrap.className = "ui27-hb-bar";
         hb.appendChild(hbWrap);
-        HB_SLOTS.forEach((r, i) => {
+        for (let i = 0; i < 7; i++) {
           const b = document.createElement("button");
-          b.type = "button"; b.className = "hb-slot"; b.setAttribute("aria-label", `Slot ${i + 1}`);
-          rect(b, r);
+          b.type = "button";
+          b.className = "hb-slot";
+          b.setAttribute("aria-label", `Slot ${i + 1}`);
           b.addEventListener("click", () => selectHotbar(i));
-          hbWrap.appendChild(b); hbEls.push(b);
-        });
-        const bag = document.createElement("button");
-        bag.type = "button"; bag.className = "hb-bag"; bag.setAttribute("aria-label", "Buka tas");
-        rect(bag, HB_BAG);
-        bag.addEventListener("click", toggleInventory);
-        hbWrap.appendChild(bag);
+          hbWrap.appendChild(b);
+          hbEls.push(b);
+        }
 
-        const IW = 1672, IH = 941;
-        const R = (x, y, w, h) => [x / IW * 100, y / IH * 100, w / IW * 100, h / IH * 100];
         invOv = document.createElement("div");
         invOv.id = "invOverlay";
         invPanel = document.createElement("div");
         invPanel.id = "invPanel";
-        invPanel.style.backgroundImage = `url("${UI_IMG.inv}")`;
-        invPanel.style.setProperty("--cell", `url("${UI_IMG.cell}")`);
         invOv.appendChild(invPanel);
         document.body.appendChild(invOv);
-        invOv.addEventListener("pointerdown", (e) => { if (e.target === invOv) closeInventory(); });
-        const mk = (tag, cls, r, parent) => { const el = document.createElement(tag); if (tag === "button") el.type = "button"; el.className = cls; rect(el, r); (parent || invPanel).appendChild(el); return el; };
 
-        [["item", R(30, 160, 265, 125), "Item"], ["acc", R(48, 298, 244, 94), "Aksesoris"], ["block", R(48, 403, 244, 98), "Block"], ["other", R(48, 520, 244, 96), "Lainnya"]].forEach(([k, r, label]) => {
-          const t = mk("button", "inv-tab", r);
-          t.dataset.tab = k; t.setAttribute("aria-label", label);
-          t.addEventListener("click", () => { invUI.tab = k; invUI.q = ""; invSearch.value = ""; invGrid.scrollTop = 0; renderInv(); });
+        const chevDown = document.createElement("button");
+        chevDown.type = "button";
+        chevDown.className = "ui27-chev-tab";
+        chevDown.textContent = "▼";
+        chevDown.setAttribute("aria-label", "Tutup Inventory");
+        chevDown.addEventListener("click", closeInventory);
+        invPanel.appendChild(chevDown);
+
+        const invBox = document.createElement("div");
+        invBox.className = "ui27-inv-box";
+        invPanel.appendChild(invBox);
+
+        const catCol = document.createElement("div");
+        catCol.className = "ui27-inv-col";
+        invBox.appendChild(catCol);
+        [["acc", "👑 Aksesoris"], ["block", "🟫 Block"], ["item", "🧪 Item"]].forEach(([k, label]) => {
+          const t = document.createElement("button");
+          t.type = "button";
+          t.className = "ui27-cat-btn inv-tab" + (invUI.tab === k ? " active" : "");
+          t.dataset.tab = k;
+          t.textContent = label;
+          t.addEventListener("click", () => {
+            invUI.tab = k; invUI.q = ""; invSearch.value = ""; invGrid.scrollTop = 0;
+            renderInv();
+          });
+          catCol.appendChild(t);
         });
-        invSearch = mk("input", "inv-search", R(412, 86, 640, 54));
-        invSearch.type = "text"; invSearch.placeholder = "Cari item..."; invSearch.autocomplete = "off"; invSearch.maxLength = 24;
+
+        const midCol = document.createElement("div");
+        midCol.className = "ui27-inv-mid";
+        invBox.appendChild(midCol);
+
+        const searchBar = document.createElement("div");
+        searchBar.className = "ui27-search-bar";
+        searchBar.innerHTML = '<span style="font-size:13px;opacity:.8">🔍</span>';
+        invSearch = document.createElement("input");
+        invSearch.type = "text";
+        invSearch.placeholder = "Search item...";
+        invSearch.autocomplete = "off";
+        invSearch.maxLength = 24;
         invSearch.addEventListener("input", () => { invUI.q = invSearch.value; invGrid.scrollTop = 0; renderInv(); });
         invSearch.addEventListener("keydown", (e) => e.stopPropagation());
-        mk("button", "inv-btn", R(1066, 80, 58, 58)).addEventListener("click", () => { invSearch.value = ""; invUI.q = ""; renderInv(); });
-        mk("button", "inv-btn inv-fav", R(1155, 66, 272, 86)).addEventListener("click", () => {
+        searchBar.appendChild(invSearch);
+        const clrBtn = document.createElement("button");
+        clrBtn.type = "button";
+        clrBtn.textContent = "✕";
+        clrBtn.addEventListener("click", () => { invSearch.value = ""; invUI.q = ""; renderInv(); });
+        searchBar.appendChild(clrBtn);
+        midCol.appendChild(searchBar);
+
+        invGrid = document.createElement("div");
+        invGrid.id = "invGrid";
+        invGrid.className = "ui27-inv-grid";
+        midCol.appendChild(invGrid);
+
+        const actCol = document.createElement("div");
+        actCol.className = "ui27-inv-col";
+        invBox.appendChild(actCol);
+
+        const trashBtn = document.createElement("button");
+        trashBtn.type = "button";
+        trashBtn.className = "ui27-act-btn inv-trash";
+        trashBtn.textContent = "🗑️ Buang";
+        trashBtn.addEventListener("click", () => dropSelected(true));
+        actCol.appendChild(trashBtn);
+
+        const dropBtn = document.createElement("button");
+        dropBtn.type = "button";
+        dropBtn.className = "ui27-act-btn";
+        dropBtn.textContent = "⬇️ Drop";
+        dropBtn.addEventListener("click", () => dropSelected(false));
+        actCol.appendChild(dropBtn);
+
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "ui27-act-btn fav inv-fav";
+        favBtn.textContent = "⭐ Favorit";
+        favBtn.addEventListener("click", () => {
           invUI.fav = !invUI.fav;
+          favBtn.classList.toggle("active", invUI.fav);
           showToast(invUI.fav ? "Hanya menampilkan Favorit" : "Menampilkan semua item");
           renderInv();
         });
-        mk("button", "inv-btn", R(1515, 12, 133, 130)).addEventListener("click", closeInventory);
-        mk("button", "inv-btn", R(1458, 185, 170, 172)).addEventListener("click", () => dropSelected(false));
-        mk("button", "inv-btn inv-trash", R(1455, 380, 176, 192)).addEventListener("click", () => dropSelected(true));
-        invGrid = mk("div", "inv-grid", R(319, 172, 1052, 646));
-        invGrid.id = "invGrid";
-        invGrid.addEventListener("scroll", updateThumb);
-        const track = mk("div", "inv-track", R(1378, 236, 38, 524));
-        invThumb = document.createElement("div"); invThumb.className = "inv-thumb"; track.appendChild(invThumb);
-        const rowStep = () => (invGrid.firstElementChild ? invGrid.firstElementChild.offsetHeight : 100);
-        mk("button", "inv-btn", R(1374, 180, 46, 52)).addEventListener("click", () => invGrid.scrollBy({ top: -rowStep(), behavior: "smooth" }));
-        mk("button", "inv-btn", R(1374, 762, 46, 52)).addEventListener("click", () => invGrid.scrollBy({ top: rowStep(), behavior: "smooth" }));
-        invTotal = mk("div", "inv-total", R(548, 838, 90, 44));
-        invCap = mk("div", "inv-cap", R(660, 836, 700, 48));
+        actCol.appendChild(favBtn);
+
+        invThumb = document.createElement("div");
+        invTotal = document.createElement("div");
+        invCap = document.createElement("div");
         fitInventory();
       }
 
@@ -3486,7 +4051,7 @@
         if (p.chatBubble && p.chatBubble.until > performance.now()) {
           const msg = p.chatBubble.text;
           const bw = Math.min(180, ctx.measureText(msg).width + 14);
-          ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+          const _bOp = typeof state.cfg.bubbleOpacity === "number" ? state.cfg.bubbleOpacity : 0.9; ctx.fillStyle = `rgba(255, 255, 255, ${_bOp.toFixed(2)})`;
           ctx.fillRect(cx - bw / 2, topY - 36, bw, 18);
           ctx.fillStyle = "#0f172a";
           ctx.fillText(msg.slice(0, 28), cx, topY - 21);
@@ -3866,5 +4431,136 @@
       requestAnimationFrame(loop);
     })();
   </script>
+
+  <script>
+    (() => {
+      const chatExpandBtn = document.getElementById("chatExpandBtn");
+      if (chatExpandBtn) {
+        chatExpandBtn.addEventListener("click", () => toggleChatBox());
+      }
+      const pauseBtn = document.getElementById("pauseBtn");
+      const pauseModal = document.getElementById("pauseModal");
+      const igModal = document.getElementById("inGameSettingsModal");
+      const pauseResumeBtn = document.getElementById("pauseResumeBtn");
+      const pauseSettingsBtn = document.getElementById("pauseSettingsBtn");
+      const pauseLeaveBtn = document.getElementById("pauseLeaveBtn");
+      const pauseReclaimBtn = document.getElementById("pauseReclaimBtn");
+      const igSettingsBackBtn = document.getElementById("igSettingsBackBtn");
+
+      function syncInGameSettingsUI() {
+        const sfxPct = Math.round((state.cfg.sfx ?? 0.7) * 100);
+        const musPct = Math.round((state.cfg.music ?? 0.7) * 100);
+        const bubPct = Math.round((typeof state.cfg.bubbleOpacity === "number" ? state.cfg.bubbleOpacity : 0.9) * 100);
+        document.getElementById("igSfxSlider").value = sfxPct;
+        document.getElementById("igSfxPct").textContent = sfxPct + "%";
+        document.getElementById("igMusicSlider").value = musPct;
+        document.getElementById("igMusicPct").textContent = musPct + "%";
+        document.getElementById("igBubbleSlider").value = bubPct;
+        document.getElementById("igBubblePct").textContent = bubPct + "%";
+        document.getElementById("igBubblePreview").style.background = `rgba(255,255,255,${(bubPct / 100).toFixed(2)})`;
+        const trIdx = (state.cfg.track || 0) + 1;
+        document.getElementById("igTrackVal").textContent = `♪ Track ${trIdx}`;
+        document.getElementById("igLangVal").textContent = state.cfg.lang === "en" ? "English" : "Indonesia";
+        const gMap = { low: "Low", mid: "Medium", high: "High" };
+        document.getElementById("igGfxVal").textContent = gMap[state.cfg.gfx] || "High";
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", () => {
+          const w = getCurrentWorld();
+          const acc = state.activeAccount && state.activeAccount.name;
+          if (pauseReclaimBtn) {
+            pauseReclaimBtn.style.display = (w && w.lock && w.lock.owner === acc) ? "block" : "none";
+          }
+          pauseModal.classList.add("open");
+        });
+      }
+      if (pauseResumeBtn) pauseResumeBtn.addEventListener("click", () => pauseModal.classList.remove("open"));
+      if (pauseSettingsBtn) {
+        pauseSettingsBtn.addEventListener("click", () => {
+          pauseModal.classList.remove("open");
+          syncInGameSettingsUI();
+          igModal.classList.add("open");
+        });
+      }
+      if (pauseReclaimBtn) {
+        pauseReclaimBtn.addEventListener("click", () => {
+          pauseModal.classList.remove("open");
+          state.reclaimMode = true;
+          showToast("Ketuk Lock di world untuk mencabutnya!");
+        });
+      }
+      if (pauseLeaveBtn) {
+        pauseLeaveBtn.addEventListener("click", () => {
+          pauseModal.classList.remove("open");
+          exitWorldToMenu("world_menu");
+        });
+      }
+      if (igSettingsBackBtn) {
+        igSettingsBackBtn.addEventListener("click", () => {
+          igModal.classList.remove("open");
+          pauseModal.classList.add("open");
+        });
+      }
+
+      document.getElementById("igSfxSlider").addEventListener("input", (e) => {
+        state.cfg.sfx = Number(e.target.value) / 100;
+        syncInGameSettingsUI();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+      document.getElementById("igMusicSlider").addEventListener("input", (e) => {
+        state.cfg.music = Number(e.target.value) / 100;
+        syncInGameSettingsUI();
+        if (typeof saveOpt === "function") saveOpt();
+        if (typeof syncBgm === "function") syncBgm();
+      });
+      document.getElementById("igBubbleSlider").addEventListener("input", (e) => {
+        state.cfg.bubbleOpacity = Number(e.target.value) / 100;
+        syncInGameSettingsUI();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+
+      const cycle = (arr, cur, dir) => arr[(arr.indexOf(cur) + dir + arr.length) % arr.length];
+      document.getElementById("igTrackPrev").addEventListener("click", () => {
+        const n = (typeof TRACKS !== "undefined" && TRACKS.length) ? TRACKS.length : 3;
+        state.cfg.track = ((state.cfg.track || 0) - 1 + n) % n;
+        syncInGameSettingsUI();
+        if (typeof saveOpt === "function") saveOpt();
+        if (typeof syncBgm === "function") syncBgm(true);
+      });
+      document.getElementById("igTrackNext").addEventListener("click", () => {
+        const n = (typeof TRACKS !== "undefined" && TRACKS.length) ? TRACKS.length : 3;
+        state.cfg.track = ((state.cfg.track || 0) + 1) % n;
+        syncInGameSettingsUI();
+        if (typeof saveOpt === "function") saveOpt();
+        if (typeof syncBgm === "function") syncBgm(true);
+      });
+      document.getElementById("igLangPrev").addEventListener("click", () => {
+        state.cfg.lang = state.cfg.lang === "en" ? "id" : "en";
+        syncInGameSettingsUI();
+        if (typeof applyLang === "function") applyLang();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+      document.getElementById("igLangNext").addEventListener("click", () => {
+        state.cfg.lang = state.cfg.lang === "en" ? "id" : "en";
+        syncInGameSettingsUI();
+        if (typeof applyLang === "function") applyLang();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+      document.getElementById("igGfxPrev").addEventListener("click", () => {
+        state.cfg.gfx = cycle(["low", "mid", "high"], state.cfg.gfx || "high", -1);
+        syncInGameSettingsUI();
+        if (typeof applyGfx === "function") applyGfx();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+      document.getElementById("igGfxNext").addEventListener("click", () => {
+        state.cfg.gfx = cycle(["low", "mid", "high"], state.cfg.gfx || "high", 1);
+        syncInGameSettingsUI();
+        if (typeof applyGfx === "function") applyGfx();
+        if (typeof saveOpt === "function") saveOpt();
+      });
+    })();
+  </script>
+
 </body>
 </html>
