@@ -1158,7 +1158,7 @@
         lastMoveSentAt: 0
       };
       // Untuk Capacitor APK (Cara B), isi URL server hosting kamu di sini (misal: "https://block-go-online.onrender.com"):
-      const DEFAULT_SERVER_URL = "";
+      const DEFAULT_SERVER_URL = "https://block-go-online-production.up.railway.app";
       const SERVER_URL = new URLSearchParams(location.search).get("server") || localStorage.getItem("block_go_server_url") || DEFAULT_SERVER_URL || undefined;
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
