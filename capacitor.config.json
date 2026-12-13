@@ -1,0 +1,9 @@
+{
+  "appId": "com.blockgo.multiplayer",
+  "appName": "Block Go",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}
