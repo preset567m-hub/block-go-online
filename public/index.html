@@ -625,7 +625,7 @@
     .wi small{font-size:calc(var(--u)*16);color:#cbd5e1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .stage .bd{align-self:flex-start;max-width:100%;font-size:calc(var(--u)*16);font-weight:800;padding:calc(var(--u)*2) calc(var(--u)*9);border-radius:calc(var(--u)*6);border:calc(var(--u)*2) solid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
     .bd.bio{color:#c4b5fd;border-color:#7c3aed;background:#2e1f52}.bd.open{color:#fcd34d;border-color:#78651f;background:#2b2814}
-    .bd.ruby{color:#fda4af;border-color:#e11d48;background:#3a1420}.bd.gold{color:#fcd34d;border-color:#d97706;background:#352612}.bd.world{color:#7dd3fc;border-color:#0284c7;background:#12293b}
+    .bd.ruby{color:#fda4af;border-color:#e11d48;background:#3a1420}.bd.rank{color:#111827;border-color:#fbbf24;background:linear-gradient(180deg,#fde047,#f59e0b);font-weight:900;margin-right:6px}.bd.gold{color:#fcd34d;border-color:#d97706;background:#352612}.bd.world{color:#7dd3fc;border-color:#0284c7;background:#12293b}
     .bb{height:calc(var(--u)*44);border-radius:calc(var(--u)*8);border:calc(var(--u)*3) solid #e3b341;background:linear-gradient(#38bdf8,#0369a1);color:#fff;font:900 calc(var(--u)*25) "Segoe UI",system-ui,sans-serif;cursor:pointer}
     .stage .abadge{width:auto;min-width:30.6%;max-width:62%}
     .or>span{white-space:nowrap}
@@ -871,10 +871,7 @@
       <span id="worldMenuPlayerSub" hidden></span>
       <button type="button" class="hs" id="worldMenuBackBtn" aria-label="Main Menu" style="left:86.738%;top:4.375%;width:11.319%;height:7.812%"></button>
       <form id="createWorldForm" style="display:none"></form>
-      <input id="newWorldNameInput" class="ctl wsin" form="createWorldForm" type="text" maxlength="24" data-ip="seed" placeholder="Seed world..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" style="left:21.165%;top:33.750%;width:30.676%;height:7.812%">
-      <select id="newWorldBiomeSelect" class="ctl wsin" form="createWorldForm" aria-label="Pilih Bioma" style="left:54.454%;top:33.750%;width:10.315%;height:7.812%">
-        <option value="forest">🌲 Forest</option><option value="desert">🏜️ Desert</option><option value="snow">❄️ Snow</option><option value="jungle">🌿 Jungle</option><option value="magical">✨ Magical</option>
-      </select>
+      <input id="newWorldNameInput" class="ctl wsin" form="createWorldForm" type="text" maxlength="24" data-ip="seed" placeholder="Nama world..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" style="left:21.165%;top:33.750%;width:43.600%;height:7.812%">
       <button type="submit" form="createWorldForm" class="hs" id="createWorldBtn" aria-label="Buat World" style="left:67.515%;top:34.375%;width:11.186%;height:6.875%"></button>
       <div class="tabs2" role="tablist" style="left:30.208%;top:49.688%;width:39.518%;height:9.688%">
         <button type="button" class="tab-btn active" data-tab="my" id="tabMyWorld" data-i="my">My World</button>
@@ -1854,8 +1851,8 @@
         document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.worldTab));
         const all = Object.values(state.worlds);
         let list = [];
-        if (state.worldTab === "my") list = all.filter(w => acc && w.owner === acc.name);
-        else if (state.worldTab === "top") list = [...all].sort((a, b) => ((b.onlineCount || 0) - (a.onlineCount || 0)) || ((b.visits || 1) - (a.visits || 1)));
+        if (state.worldTab === "my") list = all.filter(w => acc && w.lock && w.lock.owner === acc.name);
+        else if (state.worldTab === "top") list = all.filter(w => (w.onlineCount || 0) > 0).sort((a, b) => ((b.onlineCount || 0) - (a.onlineCount || 0)) || ((b.visits || 1) - (a.visits || 1)));
         else list = all.filter(w => acc && Array.isArray(w.visitedBy) && w.visitedBy.includes(acc.name));
 
         const box = document.getElementById("worldListContainer");
@@ -1867,7 +1864,7 @@
         }
         const THUMB = WORLD_THUMBS;
         const EMO = { desert: "🏜️", jungle: "🌿" };
-        list.forEach(w => {
+        list.forEach((w, idx) => {
           const bk = w.biome || "forest";
           const card = document.createElement("div");
           card.className = "wc";
@@ -1880,7 +1877,7 @@
           const thumb = THUMB[bk];
           card.innerHTML =
             `<div class="wt"><div class="th ${thumb ? "" : bk}" ${thumb ? `style="background-image:url(${thumb})"` : ""}>${thumb ? "" : (EMO[bk] || "🌲")}</div>` +
-            `<div class="wi"><b>${escapeHtml(w.name)}</b><small>${T("owner")}: ${escapeHtml(w.owner)} • ${T("visits")}: ${w.visits || 1}</small>` +
+            `<div class="wi"><b>${state.worldTab === "top" ? `<span class="bd rank">#${idx + 1}</span>` : ""}${escapeHtml(w.name)}</b><small>${T("owner")}: ${escapeHtml(w.owner)} • ${T("visits")}: ${w.visits || 1}</small>` +
             `<span class="bd bio">${escapeHtml(BIOME_CONFIG[bk]?.name || "Forest")}</span>${lockHtml}${w.onlineCount > 0 ? `<span class="bd online">👥 ${w.onlineCount}</span>` : ""}</div></div>`;
           const btn = document.createElement("button");
           btn.type = "button";
@@ -1909,11 +1906,10 @@
       document.getElementById("createWorldForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const input = document.getElementById("newWorldNameInput");
-        const biomeSelect = document.getElementById("newWorldBiomeSelect");
-        const wName = input.value.trim() || String(Math.floor(100000 + Math.random() * 899999999));
+        const wName = (input.value.trim() || String(Math.floor(100000 + Math.random() * 899999999))).toUpperCase();
 
         const ownerName = (state.activeAccount && state.activeAccount.name) || "Pemain";
-        const chosenBiome = biomeSelect ? biomeSelect.value : "forest";
+        const chosenBiome = "forest";
         const w = ensureWorld(wName, ownerName, chosenBiome);
         if (!w.owner) w.owner = ownerName;
         savePersistentData();
@@ -3593,7 +3589,7 @@
           id: { seed: "Seed world...", my: "My World", top: "Top World", vis: "Visited World", enter: "Masuk World", owner: "Pemilik", visits: "Kunjungan", open: "Belum Terkunci",
                 music: "Musik", pick: "Pilih Musik", sfx: "Efek Suara", gfx: "Grafik", full: "Layar Penuh", lang: "Bahasa", char: "Karakter", edit: "Ubah",
                 save: "Simpan", reset: "Reset", lo: "Rendah", mid: "Sedang", hi: "Tinggi", silent: "Senyap", on: "ON", off: "OFF", saved: "Pengaturan tersimpan",
-                empty_my: "Belum ada world. Ketik seed lalu tekan Buat World!", empty_top: "Belum ada world terdaftar.", empty_visited: "Belum ada world yang kamu kunjungi.",
+                empty_my: "Belum ada world yang kamu kunci. Pasang Lock di dalam world!", empty_top: "Belum ada world yang sedang ramai pemain saat ini.", empty_visited: "Belum ada world yang kamu kunjungi.",
                 acc: "Akun aktif", gender: "Gender", male: "Laki-laki", female: "Perempuan" },
           en: { seed: "World seed...", my: "My Worlds", top: "Top Worlds", vis: "Visited", enter: "Enter World", owner: "Owner", visits: "Visits", open: "Unlocked",
                 music: "Music", pick: "Choose Music", sfx: "Sound FX", gfx: "Graphics", full: "Fullscreen", lang: "Language", char: "Character", edit: "Edit",
